@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rama Al Faran — AI Engineer | Data Scientist | Full-Stack Developer</title>
+<meta name="description" content="Rama Al Faran — AI Engineer, Data Scientist and Full-Stack Developer based in Amman, Jordan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="interactive-bg">
+  <div id="orb1" class="orb"></div>
+  <div id="orb2" class="orb"></div>
+  <div id="orb3" class="orb"></div>
+  <div class="bg-overlay"></div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="nav" id="nav">
+  <div class="nav__inner">
+    <div class="nav__brand" id="navBrand">
+      <img id="navAvatar" src="images/avatar.jpg" alt="Rama Al Faran" class="nav__avatar" onerror="this.style.display='none'">
+      <span class="nav__name">Rama Al Faran</span>
+    </div>
+
+    <div class="nav__links">
+      <a data-scroll="about">About</a>
+      <a data-scroll="experience">Experience</a>
+      <a data-scroll="projects">Projects</a>
+      <a data-scroll="skills">Skills</a>
+      <a data-scroll="education">Education</a>
+      <div class="nav__dropdown">
+        <button class="nav__dropdown-btn">Certificates <span class="chev">↓</span></button>
+        <div class="nav__dropdown-menu">
+          <a data-scroll="certifications">Completed Certifications</a>
+          <a data-scroll="volunteering">Volunteering &amp; Appreciation</a>
+          <a data-scroll="in-progress-certifications">In Progress Certifications</a>
+        </div>
+      </div>
+    </div>
+
+    <a data-scroll="contact" class="nav__cta">Contact</a>
+
+    <button class="nav__toggle" id="navToggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="nav__mobile" id="navMobile">
+    <a data-scroll="about">About</a>
+    <a data-scroll="experience">Experience</a>
+    <a data-scroll="projects">Projects</a>
+    <a data-scroll="skills">Skills</a>
+    <a data-scroll="education">Education</a>
+    <a data-scroll="certifications">Certifications</a>
+    <a data-scroll="volunteering">Volunteering</a>
+    <a data-scroll="in-progress-certifications">In Progress</a>
+    <a data-scroll="competitions">Competitions</a>
+    <a data-scroll="leadership">Leadership</a>
+    <a data-scroll="contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__media">
+        <div class="hero__glow"></div>
+        <img id="heroAvatar" src="images/avatar.jpg" alt="Rama Al Faran" class="hero__avatar" onerror="this.parentElement.classList.add('no-image')">
+        <div class="hero__avatar-fallback">RA</div>
+        <div class="hero__badge"><span>◆</span> AVAILABLE FOR WORK</div>
+      </div>
+
+      <div class="hero__text">
+        <h1 class="hero__name reveal-name">Rama Al Faran</h1>
+        <p class="hero__title reveal-title">AI Engineer&nbsp;|&nbsp;Data Scientist&nbsp;|&nbsp;Full-Stack Developer</p>
+        <div class="hero__actions">
+          <a href="https://github.com/Rama-Alfaran" target="_blank" rel="noopener" class="btn btn--primary">GitHub</a>
+          <a href="https://www.linkedin.com/in/rama-alfaran-669306237" target="_blank" rel="noopener" class="btn btn--ghost">LinkedIn →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section section--narrow">
+    <h2 class="section__title">About Me</h2>
+    <p class="section__lead" id="summaryText"></p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section">
+    <h2 class="section__title">Experience</h2>
+    <div class="timeline" id="experienceList"></div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <h2 class="section__title">Projects</h2>
+    <div class="grid grid--3" id="projectsGrid"></div>
+    <div class="more-row">
+      <button class="more-btn" id="toggleProjects" data-expanded="false">View More Projects <span>→</span></button>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <h2 class="section__title">Skills &amp; Technologies</h2>
+    <div class="grid grid--3" id="skillsGrid"></div>
+    <div class="more-row">
+      <button class="more-btn" id="toggleSkills" data-expanded="false">View More Skills <span>→</span></button>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certifications" class="section">
+    <h2 class="section__title">Certifications</h2>
+    <div class="grid grid--3" id="certsGrid"></div>
+    <div class="more-row">
+      <button class="more-btn" id="toggleCerts" data-expanded="false">View More Certifications <span>→</span></button>
+    </div>
+  </section>
+
+  <!-- VOLUNTEERING -->
+  <section id="volunteering" class="section section--tinted">
+    <h2 class="section__title">Volunteering &amp; Appreciation</h2>
+    <div class="grid grid--3" id="volGrid"></div>
+    <div class="more-row">
+      <button class="more-btn more-btn--violet" id="toggleVol" data-expanded="false">View More <span>→</span></button>
+    </div>
+  </section>
+
+  <!-- IN PROGRESS CERTIFICATIONS -->
+  <section id="in-progress-certifications" class="section">
+    <h2 class="section__title">In Progress Certifications</h2>
+    <div class="grid grid--3" id="inProgressGrid"></div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section section--narrow">
+    <h2 class="section__title">Education</h2>
+    <div id="educationList" class="education-list"></div>
+  </section>
+
+  <!-- COMPETITIONS -->
+  <section id="competitions" class="section">
+    <h2 class="section__title">Competitions</h2>
+    <div class="timeline" id="competitionsList"></div>
+  </section>
+
+  <!-- LEADERSHIP & SOFT SKILLS -->
+  <section id="leadership" class="section section--tinted">
+    <h2 class="section__title">Leadership &amp; Soft Skills</h2>
+    <div class="pill-row pill-row--center" id="leadershipList"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section section--contact">
+    <h2 class="section__title">Contact Me</h2>
+    <p class="section__lead">I'm always open to discussing new opportunities and interesting projects.</p>
+
+    <div class="contact-grid">
+      <a id="contactEmail" href="#" class="contact-card">
+        <div class="contact-card__icon">✉️</div>
+        <h3>Email</h3>
+        <p id="contactEmailText"></p>
+      </a>
+      <a id="contactWhatsapp" href="#" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-card__icon">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><path d="M17.6 6.32A8.86 8.86 0 0 0 11.94 4a8.93 8.93 0 0 0-7.73 13.4L3 21l3.7-1.15A8.93 8.93 0 0 0 11.94 21h.01a8.93 8.93 0 0 0 8.92-8.94 8.86 8.86 0 0 0-3.27-5.74Zm-5.66 13.72a7.4 7.4 0 0 1-3.78-1.04l-.27-.16-2.24.7.71-2.18-.18-.28a7.43 7.43 0 1 1 13.81-3.86 7.43 7.43 0 0 1-7.45 7.43Zm4.08-5.56c-.22-.11-1.31-.65-1.51-.72-.2-.07-.35-.11-.5.11-.15.22-.57.72-.7.87-.13.15-.26.16-.48.05a6.1 6.1 0 0 1-1.8-1.11 6.74 6.74 0 0 1-1.24-1.55c-.13-.22-.01-.34.1-.45.1-.1.22-.26.33-.39.11-.13.15-.22.22-.37.07-.15.04-.28-.02-.39-.07-.11-.5-1.21-.69-1.66-.18-.43-.36-.37-.5-.38h-.43a.82.82 0 0 0-.59.28 2.5 2.5 0 0 0-.78 1.86c0 1.1.8 2.16.91 2.31.11.15 1.57 2.4 3.8 3.36.53.23.94.37 1.27.47.53.17 1.01.15 1.39.09.42-.06 1.31-.53 1.5-1.05.18-.51.18-.95.13-1.04-.05-.1-.2-.16-.42-.27Z"/></svg>
+        </div>
+        <h3>Phone / WhatsApp</h3>
+        <p id="contactPhoneText"></p>
+      </a>
+      <a id="contactLinkedin" href="#" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-card__icon">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+        </div>
+        <h3>LinkedIn</h3>
+        <p>Rama Al Faran</p>
+      </a>
+      <a href="https://github.com/Rama-Alfaran" target="_blank" rel="noopener" class="contact-card">
+        <div class="contact-card__icon">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.85c-2.78.6-3.37-1.2-3.37-1.2-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+        </div>
+        <h3>GitHub</h3>
+        <p>Rama Al Faran</p>
+      </a>
+    </div>
+
+    <div class="contact-footer-line">
+      <span>📍 Amman, Jordan</span>
+      <span class="dot-sep">•</span>
+      <span>Available for Full-time &amp; Freelance</span>
+    </div>
+  </section>
+
+</main>
+
+<button id="backToTop" class="back-to-top" title="Back to top">↑</button>
+
+<footer class="footer">
+  © <span id="year"></span> Rama Al Faran • Crafted with futuristic precision
+</footer>
+
+<!-- Lightbox for certificate images -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox__close" id="lightboxClose">✕</button>
+  <img id="lightboxImg" src="" alt="Certificate">
+</div>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
